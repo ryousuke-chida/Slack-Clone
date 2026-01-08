@@ -1,73 +1,91 @@
-# React + TypeScript + Vite
+# Slack Clone（React）ポートフォリオ
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 概要
 
-Currently, two official plugins are available:
+本プロジェクトは、Reactを用いたチャットアプリケーション（Slackクローン）です。
+Udemy講座をベースにしていますが、**単に写経することを目的とせず**、将来的な業務システム・スマホアプリ開発を見据えた学習およびポートフォリオとして位置づけています。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 本プロジェクトを作成した背景
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+身近な小規模店舗（飲食店など）で、
+予約管理や業務連絡といった作業を
+気軽に使える仕組みを提供できないかと考え、
+まずはLINEミニアプリ（LIFF）を利用した
+業務支援システムの開発を試みました。
 
-## Expanding the ESLint configuration
+その中で、
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+* LIFFを用いた開発環境構築
+* LINE上での動作を前提としたUI検討
+* デプロイおよび動作確認
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+といった工程を経験しました。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+一方で、実装を進める中で
+**リアルタイムな情報共有や状態管理、UI構成といった要素について、
+もう一段基礎から整理してキャッチアップする必要がある**と感じるようになりました。
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+そのため、これらの要素を集中的に学習・整理する題材として、
+チャット機能を中心とした本プロジェクト（Slackクローン）を選定しています。
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 技術選定について
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+小規模な業務支援システムを想定した場合、
+UIの柔軟性や拡張性、状態管理を含めた設計が重要になると考えました。
+
+Reactは、
+
+* コンポーネント指向によるUI構築
+* 状態管理を含めたアプリケーション設計
+  といった点に強みがあり、
+  Webアプリケーション開発の基盤として適していると判断しました。
+
+なお、現職ではC# / ASP.NETを用いた開発を行っていますが、
+フロントエンド領域における設計やUI構築の考え方を広げる目的で、
+Reactを用いた開発にも取り組んでいます。
+得られた知見は、現職での製品改善やユーザー体験の向上にも
+活かせると考えています。
+
+また、将来的にReact Nativeを用いた
+スマートフォンアプリ開発へ展開できる点も踏まえ、
+学習・実装の対象として選定しています。
+
+本プロジェクトでは、そのトレーニングとして、
+リアルタイム性や状態管理が求められる
+チャット機能の実装に取り組みました。
+
+---
+
+## 実装・開発において意識した点
+
+* Reactの基礎知識を事前にインプットした上で、全体構成や処理の流れを意識して実装
+* 実務での開発経験を踏まえ、初見では分かりにくい箇所については適宜コメントを記載
+
+開発はローカル環境で行い、作業の区切りごとにGitHubへ反映しています。
+
+---
+
+## 今後の展望・改善案
+
+* WebアプリとしてのUI・操作性の改善
+* 将来的に、店舗向けの予約・オーダー管理システムへの発展
+* React Nativeを用いたスマートフォンアプリ開発への展開検討
+
+---
+
+## 使用技術
+
+* React
+* JavaScript
+* HTML / CSS
+
+---
+
+## 補足
+
+本プロジェクトは学習目的を含みますが、
+将来的な実務・個人開発につながる基盤として取り組んでいます。
